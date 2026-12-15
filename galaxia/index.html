@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050310">
+<title>El universo que creaste ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="space" aria-label="Un universo de estrellas interactivo"></canvas>
+<div id="veil"></div><div id="grain"></div>
+
+<div id="hud">
+  <header id="heading"><h2 id="title"></h2><p id="subtitle"></p></header>
+  <button id="count" aria-label="Mensajes descubiertos">✦ <b id="cnum">0</b> / <span id="ctot">0</span></button>
+  <button id="sound" aria-label="Activar o silenciar la canción">♫</button>
+  <div id="message" role="status" aria-live="polite"><div id="msgMeta"></div><div id="msgText"></div></div>
+  <div id="note" role="status"></div>
+  <p id="hint">toca los planetas para descubrir lo que guardan</p>
+  <nav id="nav" aria-label="Navegación del universo">
+    <button class="navbtn" id="prev" aria-label="Sistema anterior">‹</button>
+    <div id="dots"></div>
+    <button class="navbtn" id="next" aria-label="Sistema siguiente">›</button>
+    <button class="navbtn" id="all" aria-label="Ver todo el universo">✦</button>
+  </nav>
+</div>
+
+<section id="letter" aria-label="Carta">
+  <div id="paper">
+    <h3 id="letterTitle"></h3>
+    <p id="days"></p>
+    <div id="letterText"></div>
+    <button id="closeLetter">Volver al universo</button>
+  </div>
+</section>
+
+<section id="intro">
+  <svg id="bigheart" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd49b"/><stop offset=".5" stop-color="#ff75ad"/><stop offset="1" stop-color="#9b5cff"/></linearGradient></defs><path d="M50 84C14 56 3 36 3 24 3 11 13 3 25 3c10 0 19 6 25 15C56 9 65 3 75 3c12 0 22 8 22 21 0 12-11 32-47 60z" fill="none" stroke="url(#hg)" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  <h1>Antes de que existieran<br>las estrellas, ya existías tú</h1>
+  <p>Un pequeño universo que guarda todo lo que mi corazón quisiera decirte.</p>
+  <button id="enter">Entrar a nuestro universo</button>
+  <small>sube el volumen, hay una canción para ti</small>
+</section>
+
+<audio id="song" loop preload="auto">
+  <source src="FVM/te_amo.mp3" type="audio/mpeg">
+  <source src="FVM/te_amo.m4a" type="audio/mp4">
+  <source src="FVM/te_amo.ogg" type="audio/ogg">
+  <source src="FVM/te_amo.wav" type="audio/wav">
+</audio>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
