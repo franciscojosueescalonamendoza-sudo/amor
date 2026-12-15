@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Un universo para ti ❤️</title>
+
+    <meta name="theme-color" content="#160b18">
+    <meta name="description" content="Un pequeño universo creado especialmente para ti.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff8eae;
+            --rose: #e85d83;
+            --wine: #8c294e;
+            --white: #fff3f7;
+            --background: #160b18;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: var(--white);
+            background:
+                radial-gradient(ellipse at 50% 0%, #58203e 0%, transparent 50%),
+                radial-gradient(ellipse at 10% 80%, #32152f 0%, transparent 40%),
+                var(--background);
+            overflow-x: hidden;
+        }
+
+        /* ESTRELLAS */
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: .5;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: .15;
+                transform: scale(.7);
+            }
+            to {
+                opacity: .9;
+                transform: scale(1.5);
+            }
+        }
+
+        /* CONTENIDO */
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(1100px, 90%);
+            margin: auto;
+            padding: 65px 0 35px;
+            text-align: center;
+        }
+
+        .top-heart {
+            font-size: 35px;
+            color: var(--pink);
+            animation: heartbeat 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+
+        .subtitle {
+            margin-top: 20px;
+            color: #f6a6bf;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 76px);
+            font-weight: normal;
+            line-height: 1.2;
+            margin: 22px 0 12px;
+        }
+
+        h1 span {
+            color: var(--pink);
+            font-style: italic;
+        }
+
+        .description {
+            color: #d9b9c7;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 90px;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                var(--pink),
+                transparent
+            );
+            margin: 35px auto;
+        }
+
+        /* TARJETAS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 40px;
+        }
+
+        .card {
+            position: relative;
+            min-height: 300px;
+            padding: 35px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, .09),
+                rgba(255, 255, 255, .025)
+            );
+
+            border: 1px solid rgba(255, 174, 199, .20);
+            border-radius: 22px;
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            transition: .4s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at top,
+                rgba(255, 142, 174, .15),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--pink);
+            box-shadow: 0 15px 45px rgba(232, 93, 131, .15);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 55px;
+            margin-bottom: 25px;
+            position: relative;
+            transition: .4s;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.15);
+        }
+
+        .card h2 {
+            font-size: 25px;
+            font-weight: normal;
+            margin-bottom: 13px;
+            position: relative;
+        }
+
+        .card p {
+            font-family: Arial, sans-serif;
+            color: #d7bac7;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 230px;
+            position: relative;
+        }
+
+        .card-label {
+            margin-top: 25px;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--pink);
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .coming {
+            cursor: default;
+            opacity: .72;
+        }
+
+        .coming:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 174, 199, .20);
+            box-shadow: none;
+        }
+
+        /* PIE */
+
+        footer {
+            margin-top: 65px;
+            color: #b88c9e;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        footer span {
+            color: var(--pink);
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 760px) {
+            .container {
+                padding-top: 45px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .card {
+                min-height: 225px;
+            }
+
+            h1 {
+                font-size: 43px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <main class="container">
+
+        <div class="top-heart">♥</div>
+
+        <p class="subtitle">Un lugar creado con amor</p>
+
+        <h1>
+            Nuestro pequeño<br>
+            <span>universo</span>
+        </h1>
+
+        <p class="description">
+            Entre millones de estrellas, coincidimos nosotros.
+            Este pequeño espacio guarda momentos, sorpresas
+            y detalles creados especialmente para ti.
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="subtitle">Elige a dónde quieres ir</p>
+
+        <section class="cards">
+
+            <!-- OPCIÓN 1: GALAXIA -->
+
+            <a href="galaxia/index.html" class="card">
+
+                <div class="card-icon">🌌</div>
+
+                <h2>Galaxia</h2>
+
+                <p>
+                    Un universo donde cada estrella
+                    guarda un pedacito de nuestra historia.
+                </p>
+
+                <span class="card-label">
+                    Explorar nuestro universo →
+                </span>
+
+            </a>
+
+            <!-- OPCIÓN 2: CALENDARIO -->
+
+            <a href="calendario/index.html" class="card">
+
+                <div class="card-icon">🎁</div>
+
+                <h2>Calendario de Adviento</h2>
+
+                <p>
+                    24 días, 24 sorpresas y un montón
+                    de motivos para sonreír.
+                </p>
+
+                <span class="card-label">
+                    Descubrir sorpresas →
+                </span>
+
+            </a>
+
+            <!-- OPCIÓN 3: PROXIMAMENTE -->
+
+            <div class="card coming">
+
+                <div class="card-icon">💌</div>
+
+                <h2>Próximamente</h2>
+
+                <p>
+                    Hay sorpresas que todavía
+                    están esperando su momento.
+                </p>
+
+                <span class="card-label">
+                    Algo bonito está por venir...
+                </span>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Hecho con <span>♥</span> y pensando en ti.
+            <br>
+            Porque mi lugar favorito siempre será contigo.
+        </footer>
+
+    </main>
+
+    <script>
+        // CREAR ESTRELLAS ALEATORIAS
+
+        const starsContainer = document.getElementById("stars");
+
+        for (let i = 0; i < 100; i++) {
+
+            const star = document.createElement("div");
+
+            star.className = "star";
+
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+
+            star.style.animationDelay =
+                Math.random() * 4 + "s";
+
+            star.style.animationDuration =
+                (2 + Math.random() * 4) + "s";
+
+            starsContainer.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>
