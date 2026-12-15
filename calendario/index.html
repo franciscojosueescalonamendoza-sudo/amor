@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050d22">
+<title>Calendario de Adviento ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="cal">
+<canvas id="scene"></canvas>
+<div id="veil"></div><div id="lights"></div>
+
+<header id="head"><h1 id="title"></h1><p id="sub"></p></header>
+<div id="badge"></div>
+
+<main id="cal"><div id="grid"></div></main>
+
+<nav id="bar" aria-label="Vistas">
+  <button id="bCal" class="on">Calendario</button>
+  <button id="bTree">Mi árbol</button>
+  <button id="sound" aria-label="Activar o silenciar la canción">♫</button>
+</nav>
+<div id="note" role="status"></div>
+
+<section id="card" role="dialog" aria-modal="true" aria-label="Mensaje del día">
+  <div id="cardBox">
+    <div id="cardDay"></div>
+    <video id="cardVid" controls playsinline preload="metadata" hidden></video>
+    <img id="cardImg" alt="Un recuerdo nuestro" hidden>
+    <p id="cardText"></p>
+    <div id="song">
+      <div class="lbl">La canción de hoy</div>
+      <div id="songT"></div><div id="songD"></div>
+      <div id="player" hidden><button id="pBtn">▶ Escuchar</button><div id="pBar" aria-label="Avance de la canción"><i></i></div><a id="pDl">Descargar</a></div>
+      <a id="songLink" target="_blank" rel="noopener" hidden>Escuchar en línea</a>
+    </div>
+    <button id="cardClose">Cerrar</button>
+  </div>
+</section>
+
+<section id="final" aria-label="Día de Reyes">
+  <div id="finalBox">
+    <h2>Feliz Día de Reyes</h2>
+    <div id="finalText"></div>
+    <button id="finalClose">Ver mi árbol</button>
+  </div>
+</section>
+
+<section id="intro">
+  <svg id="giftsvg" viewBox="0 0 120 120" aria-hidden="true">
+    <rect x="18" y="52" width="84" height="56" rx="6" fill="#b8213a"/><rect x="12" y="38" width="96" height="20" rx="6" fill="#d8344f"/>
+    <rect x="54" y="38" width="12" height="70" fill="#ffd36b"/>
+    <path d="M60 38C40 8 14 22 40 38M60 38C80 8 106 22 80 38" fill="none" stroke="#ffd36b" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <h1>Un regalo por día,<br>hasta que lleguen los Reyes</h1>
+  <p id="introP"></p>
+  <button id="enter">Abrir el calendario</button>
+  <small>sube el volumen, hay una canción para ti</small>
+</section>
+
+<audio id="song-bg" loop preload="auto">
+  <source src="FVM/te_amo.mp3" type="audio/mpeg">
+  <source src="FVM/te_amo.m4a" type="audio/mp4">
+  <source src="FVM/te_amo.ogg" type="audio/ogg">
+  <source src="FVM/te_amo.wav" type="audio/wav">
+</audio>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
