@@ -1,0 +1,6 @@
+Foto O video opcional por puerta, con estos nombres (el numero es el de la puerta):
+Fotos:  dia01.jpg ... dia24.jpg (tambien png, jpeg o webp)
+Videos: dia01.mp4 ... dia24.mp4 (tambien webm, mov o m4v)
+Si hay video y foto del mismo dia, se muestra el video.
+Consejo: usa mp4 (H.264) y que cada video pese menos de 20 MB.
+Si falta alguno, esa puerta se muestra sin foto ni video.
