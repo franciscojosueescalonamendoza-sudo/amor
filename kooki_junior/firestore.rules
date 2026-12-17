@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo Copito y Kooki (por su correo interno) pueden leer y escribir la única casa de Kooki Junior.
+    match /kooki/home {
+      allow read, write: if request.auth != null
+        && request.auth.token.email in ['copito@kooki-junior.app', 'kooki@kooki-junior.app'];
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
